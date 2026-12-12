@@ -30,9 +30,7 @@ import { Mark, Trend, Evidence } from "./visuals";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/manrope/index.css";
 import "./style.css";
-const env = import.meta.env;
-const api = env.VITE_API_URL;
-const configured = api && env.VITE_SUPABASE_URL && env.VITE_SUPABASE_KEY;
+import { api, configured } from "./config";
 type Doc = { id: string; name: string; status: string };
 function App() {
   const [tab, T] = useState("Assistant"),

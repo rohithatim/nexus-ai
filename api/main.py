@@ -7,11 +7,13 @@ from uuid import UUID, uuid4
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.security import HTTPBearer
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .ai import Temporary, checked, visual, workflow
+from .release import ROOT, bootstrap, browser_page
 from .store import FIELDS, pool, rankings, retrieve, sql, worker
 
 
@@ -22,11 +24,16 @@ async def lifespan(app):
         "SUPABASE_URL",
         "SUPABASE_KEY",
         "GEMINI_API_KEY",
-        "FRONTEND_ORIGIN",
     ):
         if not os.getenv(key):
             raise RuntimeError("Missing " + key)
+    if os.getenv("SERVE_WEB") == "on":
+        app.state.page = browser_page(
+            (ROOT / "dist/index.html").read_text(encoding="utf8")
+        )
     await pool.open()
+    if os.getenv("BOOTSTRAP_DB") == "on":
+        await bootstrap(pool)
     task = asyncio.create_task(worker()) if os.getenv("WORKER", "on") == "on" else None
     try:
         yield
@@ -46,6 +53,13 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 pipeline = workflow(retrieve)
+
+if os.getenv("SERVE_WEB") == "on":
+    app.mount("/assets", StaticFiles(directory=ROOT / "dist/assets"), name="assets")
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    async def index():
+        return HTMLResponse(app.state.page, headers={"Cache-Control": "no-store"})
 
 
 @app.exception_handler(httpx.HTTPError)

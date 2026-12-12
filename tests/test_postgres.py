@@ -2,12 +2,12 @@
 
 import os
 import uuid
-from pathlib import Path
 
 import httpx
 import pytest
 
 from api import ai, main, store
+from api.release import bootstrap
 from evaluations.benchmark import corpus
 
 
@@ -46,8 +46,8 @@ async def test_cloud_contract(monkeypatch):
     monkeypatch.setattr(store, "embed", embed)
     monkeypatch.setattr(ai, "call", model)
     async with pool:
-        async with pool.connection() as conn:
-            await conn.execute(Path("db/001.sql").read_text())
+        await bootstrap(pool)
+        await bootstrap(pool)
         try:
             main.app.dependency_overrides[main.identity] = lambda: first
             async with httpx.AsyncClient(

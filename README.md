@@ -44,7 +44,9 @@ flowchart LR
 
 ## Cloud release
 
-See the [deployment checklist](docs/deployment.md) for GitHub Pages, Render and Supabase. No model runs on the client. Keep provider secrets on the backend. Use public or synthetic documents only with the free Gemini tier.
+[Deploy the full workspace to Render](https://render.com/deploy?repo=https://github.com/rohithatim/nexus-ai) · [Deployment checklist](docs/deployment.md)
+
+The Docker image serves the web client and API from one origin. The Render Blueprint initializes a fresh PostgreSQL schema on startup. GitHub Pages continues to serve the independent sample. Use only public or synthetic documents with the free Gemini tier.
 
 | Layer | Implementation |
 | --- | --- |

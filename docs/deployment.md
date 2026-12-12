@@ -6,21 +6,29 @@ Use a GitHub repository with Actions enabled. Under **Settings → Pages** selec
 
 ## Add the authenticated cloud workspace
 
-1. Create a dedicated Supabase project. In SQL Editor run [the schema](../db/001.sql) once. Keep the nexus schema outside the Data API. Disable open sign-ups and create a confirmed email/password account for the demo.
+1. Create a dedicated [Supabase project](https://supabase.com/dashboard/new). Keep the nexus schema outside the Data API. Disable open sign-ups and create a confirmed email/password account for the demo. The Render Blueprint applies [the schema](../db/001.sql) if it is absent. A partial schema fails startup instead of overwriting existing data.
 2. Create a Gemini API key for a project with access to the generation and embedding models. Review the [provider terms](https://ai.google.dev/gemini-api/terms) and [quotas](https://ai.google.dev/gemini-api/docs/rate-limits). Use synthetic material, restrict who can sign in and leave billing disabled for a zero-cost prototype.
-3. Create a Render Blueprint from this repository using [render.yaml](../render.yaml). Enter the values below in the hosting dashboard. The app uses a database owner connection from the server. Use a dedicated database and never expose this URL to browsers.
+3. [Deploy to Render](https://render.com/deploy?repo=https://github.com/rohithatim/nexus-ai) using [render.yaml](../render.yaml). Review the free plan and enter the four required values below in the hosting dashboard. The app uses a database owner connection from the server. Use a dedicated database and never expose this URL to browsers.
 4. Check the deployed API at `/health` and `/ready`. The latter checks access to the document table.
-5. Enter the three **public** build variables below in GitHub **Settings → Secrets and variables → Actions → Variables**. Re-run the workflow. The app loads in sample mode with an option to sign in.
+5. Open the Render URL in a browser. The app loads in sample mode with an option to sign in. This setup requires no additional GitHub variables.
 6. Sign in on the published site. Open Knowledge base, upload a small synthetic PDF, wait for Ready, ask a question and click the citation. Compare semantic and keyword rankings in Playground. Delete the document and verify it is gone. Recheck isolation with a second account.
 
 | Render environment | Value |
 | --- | --- |
 | DATABASE_URL | Supabase session pooler PostgreSQL URI with encoded password and SSL required |
 | SUPABASE_URL | Supabase project URL |
-| SUPABASE_KEY | Supabase publishable key |
+| SUPABASE_KEY | Supabase publishable key starting with sb_publishable_ |
 | GEMINI_API_KEY | Server-only Gemini key |
-| FRONTEND_ORIGIN | Exact Pages origin including scheme, without a path or trailing slash |
+| FRONTEND_ORIGIN | Optional for a separate frontend only. Exact Pages origin including scheme, without a path or trailing slash |
 | GEMINI_MODEL | Optional override for the generation model |
+
+## Optional independent vision check
+
+To validate Gemini before deploying a persistent backend, add a free-tier **GEMINI_API_KEY** as a repository Actions secret. From Actions, manually run **Verify hosted Gemini vision** on main. The test embeds a synthetic chart and asks for the tallest bar without providing its label in text. It checks the answer and the citation. It uses model quota and never runs on pushes or pull requests. Remove the secret after the check if no longer needed.
+
+## Optional separate Pages frontend
+
+Only for a split deployment, set FRONTEND_ORIGIN on Render, enter these three **public** variables in GitHub Actions settings and rerun Test and publish. Leave them unset for the independent demo.
 
 | Public GitHub variable | Value |
 | --- | --- |

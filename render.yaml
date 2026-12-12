@@ -12,7 +12,9 @@ services:
         sync: false
       - key: SUPABASE_KEY
         sync: false
-      - key: FRONTEND_ORIGIN
-        sync: false
+      - key: SERVE_WEB
+        value: "on"
+      - key: BOOTSTRAP_DB
+        value: "on"
       - key: GEMINI_API_KEY
         sync: false

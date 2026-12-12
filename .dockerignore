@@ -3,4 +3,13 @@
 !api/*.py
 !uv.lock
 !pyproject.toml
+!package.json
+!package-lock.json
+!index.html
+!tsconfig.json
+!vite.config.ts
+!src/
+!src/**
+!db/
+!db/001.sql
 api/__pycache__

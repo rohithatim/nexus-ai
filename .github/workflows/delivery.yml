@@ -49,6 +49,18 @@ jobs:
       - run: uv run --frozen ruff check api tests evaluations
       - run: uv run --frozen pytest -q
       - run: docker build -t nexus-api .
+      - name: Verify the hosted workspace and API in the release image
+        run: |
+          docker run -d --name nexus-test --network host \
+            -e DATABASE_URL="$TEST_DATABASE_URL" -e SERVE_WEB=on -e BOOTSTRAP_DB=on \
+            -e SUPABASE_URL=https://example.supabase.co -e SUPABASE_KEY=sb_publishable_ci \
+            -e GEMINI_API_KEY=never-send-this -e WORKER=off nexus-api
+          trap 'docker logs nexus-test; docker rm -f nexus-test' EXIT
+          curl -fsS --retry 12 --retry-connrefused --retry-delay 3 http://127.0.0.1:8000/ready
+          curl -fsS http://127.0.0.1:8000/ > /tmp/workspace.html
+          grep -q sb_publishable_ci /tmp/workspace.html
+          ! grep -q never-send-this /tmp/workspace.html
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/documents)" = 401
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [web, api]
