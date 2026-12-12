@@ -1,12 +1,14 @@
 # NexusAI
 
+[**Open the interactive demo**](https://rohithatim.github.io/nexus-ai/) · [Build status](https://github.com/rohithatim/nexus-ai/actions/workflows/delivery.yml) · [Cloud setup](docs/deployment.md)
+
 **Ask questions across documents and see the page behind each answer.** NexusAI combines multimodal page embeddings, PostgreSQL full-text search and a bounded LangGraph workflow. A retrieval playground lets you inspect which pages each method found.
 
 ![NexusAI showing a sourced revenue comparison, a quarterly trend and the highlighted source page](docs/workspace.png)
 
 ## Try the sample workspace
 
-1. Open the GitHub Pages deployment linked under **Deployments** after the first successful publish.
+1. Open the [demo workspace](https://rohithatim.github.io/nexus-ai/) in a desktop or mobile browser.
 2. Select the second citation in the revenue answer to trace the increase to enterprise sales.
 3. Open **Playground** and search for `growth`. Compare keyword matches with synonym expansion and fused rankings.
 4. Try an unrelated query to see the empty-evidence state.
