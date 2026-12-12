@@ -87,16 +87,20 @@ async def process(job):
     )
 
 
+async def claim():
+    jobs = await sql("""update nexus.documents set status='processing',attempts=attempts+1,available=now()+interval '6 minutes'
+            where id=(select id from nexus.documents where status in ('queued','processing') and available<=now()
+            order by available for update skip locked limit 1) returning *""")
+    return jobs[0] if jobs else None
+
+
 async def worker():
     while True:
         try:
-            jobs = await sql("""update nexus.documents set status='processing',attempts=attempts+1,available=now()+interval '6 minutes'
-            where id=(select id from nexus.documents where status in ('queued','processing') and available<=now()
-            order by available for update skip locked limit 1) returning *""")
-            if not jobs:
+            job = await claim()
+            if not job:
                 await asyncio.sleep(5)
                 continue
-            job = jobs[0]
             try:
                 if job["attempts"] > 3:
                     raise ValueError("Retry limit")
