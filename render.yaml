@@ -1,0 +1,18 @@
+services:
+  - type: web
+    runtime: docker
+    name: nexus-ai-api
+    plan: free
+    healthCheckPath: /ready
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

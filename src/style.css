@@ -1,0 +1,505 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    14px "Inter Variable",
+    sans-serif;
+  color: #202b2a;
+  letter-spacing: -0.015em;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+.row,
+.brand,
+.answerhead,
+.tools,
+.foot,
+form,
+.doc,
+.caption,
+.folio,
+.gain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: left;
+  letter-spacing: inherit;
+}
+button:hover {
+  background: #eff4f2;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke-width: 1.8;
+}
+strong,
+b {
+  font-weight: 600;
+}
+.shell {
+  display: flex;
+  height: 100dvh;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+nav,
+aside {
+  background: #f8faf9;
+  overflow: auto;
+  flex-shrink: 0;
+  width: clamp(215px, 18vw, 275px);
+  padding: 0 15px 18px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2e7e5;
+}
+nav > button {
+  flex: none;
+  width: 100%;
+  font-weight: 500;
+  color: #4d5756;
+  padding: 12px;
+  gap: 12px;
+}
+.brand {
+  height: 75px;
+  flex: none;
+  padding: 0 6px;
+  font: 800 22px "Manrope Variable";
+  letter-spacing: -1px;
+  gap: 0;
+}
+.brand span {
+  color: #00836d;
+}
+.brand > svg {
+  margin-right: 7px;
+}
+.brand button {
+  margin-left: auto;
+  color: #71807b;
+}
+.new,
+.send {
+  background: #007862;
+  color: white;
+  justify-content: center;
+}
+.new {
+  margin: 12px 0 24px;
+  box-shadow: 0 2px 4px #003c3012;
+}
+.new:hover,
+.send:hover {
+  background: #006251;
+}
+.current,
+.chosen {
+  background: #e2f2ed;
+  color: #006653;
+}
+label,
+.caption {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  color: #78827f;
+  margin: 32px 12px 12px;
+}
+.recent {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 400;
+  font-size: 13px;
+  padding: 10px 12px;
+}
+.foot {
+  margin-top: auto;
+  border-top: 1px solid #e2e7e5;
+  padding: 20px 6px 0;
+  font-size: 13px;
+  font-weight: 550;
+}
+.avatar {
+  background: #dee9f8;
+  color: #375380;
+  border-radius: 50%;
+  padding: 10px 13px;
+}
+small {
+  display: block;
+  color: #727e7b;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.row,
+.caption,
+.folio,
+.doc {
+  justify-content: space-between;
+}
+header {
+  height: 66px;
+  border-bottom: 1px solid #e5eae8;
+  padding: 0 28px;
+  flex: none;
+  font-size: 13px;
+}
+header span {
+  color: #75817e;
+}
+.badge,
+.gain {
+  background: #e6f6ef;
+  color: #007158;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 6px 11px;
+  gap: 7px;
+}
+.badge i {
+  background: #14987b;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+}
+section {
+  overflow: auto;
+  flex: 1;
+}
+article,
+footer {
+  width: min(90%, 760px);
+  margin: auto;
+}
+article {
+  padding: 32px 0 14px;
+}
+.question {
+  width: fit-content;
+  max-width: 88%;
+  margin-left: auto;
+  background: #eef2f1;
+  padding: 14px 19px;
+  border-radius: 18px 18px 3px 18px;
+  line-height: 1.5;
+}
+.exchange + .exchange {
+  margin-top: 25px;
+}
+.answerhead {
+  margin-top: 22px;
+  font: 800 16px "Manrope Variable";
+  gap: 6px;
+}
+.answerhead svg {
+  width: 26px;
+}
+p {
+  line-height: 1.75;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  margin: 10px 0 16px;
+}
+.cite,
+em {
+  display: inline-block;
+  font: 600 11px "Inter Variable";
+  color: #007660;
+  background: #e0f3ed;
+  padding: 2px 6px;
+  border-radius: 5px;
+  margin-left: 3px;
+}
+.trend {
+  border: 1px solid #dfe6e3;
+  border-radius: 15px;
+  padding: 17px 22px 10px;
+  box-shadow: 0 2px 5px #0e392906;
+}
+.trend > svg {
+  margin-top: 5px;
+  max-height: 210px;
+}
+.trend text {
+  font: 12px "Inter Variable";
+  fill: #727f7b;
+}
+.gain {
+  font-size: 11px;
+  gap: 3px;
+}
+.tools {
+  margin: 10px 0 20px;
+  gap: 3px;
+}
+.tools button,
+.prompts button {
+  color: #576461;
+  font-size: 12px;
+  gap: 7px;
+}
+.tools svg,
+.prompts svg {
+  width: 16px;
+  height: 16px;
+}
+.prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.prompts button {
+  border: 1px solid #dfe6e3;
+  border-radius: 18px;
+  padding: 8px 12px;
+}
+.prompts svg {
+  color: #00846d;
+}
+footer {
+  padding: 12px 0 16px;
+}
+form {
+  padding: 10px 12px;
+  border: 1px solid #d6e0dd;
+  border-radius: 17px;
+  box-shadow: 0 3px 14px #18352a0b;
+}
+form:focus-within {
+  border-color: #139c82;
+}
+input {
+  border: 0;
+  background: transparent;
+  outline: 0;
+  min-width: 0;
+  flex: 1;
+}
+footer small {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 11px;
+}
+.send {
+  border-radius: 11px;
+  padding: 11px;
+}
+aside {
+  width: clamp(303px, 25vw, 405px);
+  border-left: 1px solid #e2e7e5;
+  border-right: 0;
+  padding: 0 19px 24px;
+  display: block;
+}
+aside header {
+  margin: 0 -19px 22px;
+  padding: 0 19px;
+  font-size: 15px;
+}
+.source {
+  padding: 12px;
+  width: 100%;
+  border: 1px solid #dfe6e3;
+  background: white;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.source.chosen {
+  background: #edfaf5;
+  border-color: #67b7a6;
+}
+.filename {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.file {
+  padding: 9px;
+  background: #ffebe7;
+  color: #da5542;
+  border-radius: 8px;
+  display: flex;
+}
+.caption {
+  margin: 27px 0 14px;
+}
+.caption span {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.paper {
+  background: white;
+  padding: 9%;
+  border: 1px solid #e4e8e6;
+  box-shadow: 0 3px 6px #00000006;
+  aspect-ratio: 0.73;
+  border-radius: 4px;
+}
+.folio {
+  color: #006959;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid #00725d;
+  padding-bottom: 13px;
+}
+.paper h2 {
+  font: 700 19px/1.2 "Manrope Variable";
+  margin: 23px 0 12px;
+}
+.paper mark {
+  font-size: 11px;
+  line-height: 1.7;
+  background: #fff1ae;
+}
+.bars {
+  display: flex;
+  gap: 8%;
+  height: 100px;
+  padding: 0 7%;
+  align-items: end;
+  border-bottom: 1px solid #bccdc9;
+  background: repeating-linear-gradient(
+    0deg,
+    #edf1ef 0 1px,
+    transparent 1px 25px
+  );
+}
+.bars div {
+  background: #88cabe;
+  flex: 1;
+  position: relative;
+}
+.bars div:last-child {
+  background: #007462;
+}
+.bars b,
+.bars span {
+  position: absolute;
+  top: -14px;
+  text-align: center;
+  width: 100%;
+  font-size: 9px;
+}
+.bars span {
+  top: 105%;
+}
+.bottom {
+  margin-top: 45px;
+  border-top: 1px solid #ddd;
+  padding: 10px 0 0;
+  border-bottom: none;
+  color: #75817e;
+  font-size: 8px;
+}
+.pie {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: conic-gradient(#007462 62%, #88cabe 62% 88%, #ddd 88%);
+  margin: 22px auto;
+}
+.doc {
+  width: 100%;
+  border-bottom: 1px solid #eee;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+dialog {
+  top: 25%;
+  max-width: min(450px, 95%);
+  border: none;
+  box-shadow: 0 0 0 100vw #14231f55;
+  padding: 28px;
+  border-radius: 16px;
+}
+dialog form {
+  display: grid;
+}
+[role="alert"] {
+  padding: 10px;
+  color: #a4381a;
+}
+@media (max-width: 1060px) {
+  aside {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100%;
+    z-index: 3;
+    width: min(370px, 94%);
+    box-shadow: -5px 0 40px #001e1622;
+  }
+}
+@media (max-width: 800px) {
+  nav {
+    position: fixed;
+    height: 100%;
+    z-index: 2;
+    width: 260px;
+    box-shadow: 6px 0 40px #001e1622;
+  }
+  header {
+    padding: 0 12px;
+    height: 56px;
+  }
+  header .row > span,
+  header .row > svg {
+    display: none;
+  }
+  .trend {
+    padding: 10px;
+  }
+  .trend text {
+    font-size: 15px;
+  }
+  article {
+    padding-top: 20px;
+  }
+  .gain {
+    font-size: 10px;
+  }
+  .prompts {
+    gap: 4px;
+  }
+  footer {
+    padding-bottom: 8px;
+  }
+  form {
+    gap: 3px;
+    padding: 6px;
+  }
+  input {
+    font-size: 16px;
+  }
+}
